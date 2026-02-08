@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for You</title>
+    <style>
+        :root {
+            --dahlia-pink: #e03a70;
+            --dahlia-deep: #8b0a50;
+            --soft-cream: #fff5f7;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #ffe4e1, #ffb6c1);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            z-index: 10;
+            border: 2px solid var(--dahlia-pink);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .btn {
+            background-color: var(--dahlia-pink);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(224, 58, 112, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--dahlia-deep);
+            transform: scale(1.05);
+        }
+
+        #page2 {
+            display: none;
+            position: relative;
+        }
+
+        .letter-content {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        .dahlia-decor {
+            font-size: 40px;
+            margin: 10px 0;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        /* Floating Dahlias Animation */
+        .floating-flower {
+            position: absolute;
+            font-size: 25px;
+            pointer-events: none;
+            animation: drift linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes drift {
+            from { transform: translateY(110vh) rotate(0deg); }
+            to { transform: translateY(-10vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="flower-container"></div>
+
+    <div id="page1" class="container">
+        <h1>Hey Genius,<br>there's something I wanna say...</h1>
+        <button class="btn" onclick="showLetter()">Open to know</button>
